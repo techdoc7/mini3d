@@ -1,0 +1,24 @@
+[build-system]
+requires = []
+build-backend = "build_backend"
+backend-path = ["."]
+
+[project]
+name = "mini3d"
+version = "0.11.0"
+description = "A headless triangle modeling engine for JSON-driven workflows"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy==2.3.5"]
+
+[project.scripts]
+mini3d = "mini3d.cli:main"
+
+[project.optional-dependencies]
+fast = ["manifold3d>=3,<4"]
+dev = ["pytest==9.0.2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--strict-markers"
