@@ -1,0 +1,20 @@
+mini3d 0.11.0 ? Start here
+
+Extract this ZIP and open a terminal in the mini3d-0.11.0 folder.
+Use Python 3.11 or newer. pip installs NumPy if it is missing.
+
+Windows (PowerShell)
+  py -3 -m venv .venv
+  .\.venv\Scripts\python.exe -m pip install .\mini3d-0.11.0-py3-none-any.whl
+  .\.venv\Scripts\mini3d.exe selftest
+  .\.venv\Scripts\mini3d.exe render examples/mug.json -o mug-preview.png
+
+Linux or macOS
+  python3 -m venv .venv
+  .venv/bin/python -m pip install ./mini3d-0.11.0-py3-none-any.whl
+  .venv/bin/mini3d selftest
+  .venv/bin/mini3d render examples/mug.json -o mug-preview.png
+
+examples/ contains runnable JSON recipes, PNG previews, and GLB models.
+source/ contains the complete Python source, docs, tests, and benchmarks.
+For MCP connection instructions, see ?Connect an MCP client? in source/README.md.

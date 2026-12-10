@@ -1,0 +1,301 @@
+[
+  {
+    "op": "create_box",
+    "name": "seat_frame",
+    "size": [
+      440,
+      420,
+      32
+    ]
+  },
+  {
+    "op": "bevel",
+    "target": "seat_frame",
+    "width": 11
+  },
+  {
+    "op": "transform",
+    "target": "seat_frame",
+    "move": [
+      0,
+      0,
+      432
+    ]
+  },
+  {
+    "op": "create_box",
+    "name": "cushion",
+    "size": [
+      414,
+      389,
+      46
+    ]
+  },
+  {
+    "op": "bevel",
+    "target": "cushion",
+    "width": 16
+  },
+  {
+    "op": "transform",
+    "target": "cushion",
+    "move": [
+      0,
+      -5,
+      471
+    ]
+  },
+  {
+    "op": "create_polygon_profile",
+    "name": "foot",
+    "points": [
+      [
+        -208,
+        -196
+      ],
+      [
+        -174,
+        -196
+      ],
+      [
+        -174,
+        -162
+      ],
+      [
+        -208,
+        -162
+      ]
+    ]
+  },
+  {
+    "op": "create_polygon_profile",
+    "name": "leg_top",
+    "points": [
+      [
+        -190,
+        -171
+      ],
+      [
+        -142,
+        -171
+      ],
+      [
+        -142,
+        -123
+      ],
+      [
+        -190,
+        -123
+      ]
+    ]
+  },
+  {
+    "op": "loft",
+    "name": "leg_fl",
+    "sections": [
+      {
+        "profile": "foot",
+        "z": 0
+      },
+      {
+        "profile": "leg_top",
+        "z": 416
+      }
+    ]
+  },
+  {
+    "op": "duplicate",
+    "target": "leg_fl",
+    "name": "leg_fr"
+  },
+  {
+    "op": "mirror",
+    "target": "leg_fr",
+    "normal": [
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "op": "duplicate",
+    "target": "leg_fl",
+    "name": "leg_rl"
+  },
+  {
+    "op": "mirror",
+    "target": "leg_rl",
+    "normal": [
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "op": "duplicate",
+    "target": "leg_rl",
+    "name": "leg_rr"
+  },
+  {
+    "op": "mirror",
+    "target": "leg_rr",
+    "normal": [
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "op": "create_polygon_profile",
+    "name": "upright_foot",
+    "points": [
+      [
+        -181,
+        142
+      ],
+      [
+        -149,
+        142
+      ],
+      [
+        -149,
+        176
+      ],
+      [
+        -181,
+        176
+      ]
+    ]
+  },
+  {
+    "op": "create_polygon_profile",
+    "name": "upright_top",
+    "points": [
+      [
+        -176,
+        211
+      ],
+      [
+        -154,
+        211
+      ],
+      [
+        -154,
+        241
+      ],
+      [
+        -176,
+        241
+      ]
+    ]
+  },
+  {
+    "op": "loft",
+    "name": "back_left",
+    "sections": [
+      {
+        "profile": "upright_foot",
+        "z": 438
+      },
+      {
+        "profile": "upright_top",
+        "z": 861
+      }
+    ]
+  },
+  {
+    "op": "duplicate",
+    "target": "back_left",
+    "name": "back_right"
+  },
+  {
+    "op": "mirror",
+    "target": "back_right",
+    "normal": [
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "op": "create_box",
+    "name": "backrest",
+    "size": [
+      394,
+      26,
+      152
+    ]
+  },
+  {
+    "op": "bevel",
+    "target": "backrest",
+    "width": 10
+  },
+  {
+    "op": "transform",
+    "target": "backrest",
+    "rotate": [
+      -9,
+      0,
+      0
+    ],
+    "move": [
+      0,
+      201,
+      769
+    ]
+  },
+  {
+    "op": "group",
+    "name": "timber",
+    "members": [
+      "seat_frame",
+      "leg_fl",
+      "leg_fr",
+      "leg_rl",
+      "leg_rr",
+      "back_left",
+      "back_right",
+      "backrest"
+    ]
+  },
+  {
+    "op": "set_material",
+    "target": "timber",
+    "material": {
+      "base_color": [
+        0.32,
+        0.155,
+        0.07
+      ],
+      "roughness": 0.62
+    }
+  },
+  {
+    "op": "set_material",
+    "target": "cushion",
+    "material": {
+      "base_color": [
+        0.035,
+        0.28,
+        0.31
+      ],
+      "roughness": 0.8
+    }
+  },
+  {
+    "op": "group",
+    "name": "chair",
+    "members": [
+      "seat_frame",
+      "cushion",
+      "leg_fl",
+      "leg_fr",
+      "leg_rl",
+      "leg_rr",
+      "back_left",
+      "back_right",
+      "backrest"
+    ]
+  }
+]

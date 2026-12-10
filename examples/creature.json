@@ -1,0 +1,257 @@
+[
+  {
+    "op": "sdf_create",
+    "name": "pup",
+    "radius": 2.6,
+    "center": [
+      0,
+      0,
+      3.1
+    ]
+  },
+  {
+    "op": "sdf_create",
+    "name": "head",
+    "radius": 1.7,
+    "center": [
+      2.1,
+      0,
+      4.4
+    ]
+  },
+  {
+    "op": "sdf_combine",
+    "target": "pup",
+    "other": "head",
+    "k": 0.9
+  },
+  {
+    "op": "sdf_create",
+    "name": "snout",
+    "shape": "capsule",
+    "start": [
+      2.7,
+      0,
+      4.25
+    ],
+    "end": [
+      3.9,
+      0,
+      4.02
+    ],
+    "radius": 0.88
+  },
+  {
+    "op": "sdf_combine",
+    "target": "pup",
+    "other": "snout",
+    "k": 0.56
+  },
+  {
+    "op": "sdf_create",
+    "name": "paw_a",
+    "shape": "capsule",
+    "start": [
+      -1.1,
+      -1.1,
+      0.64
+    ],
+    "end": [
+      -1.0,
+      -1.0,
+      2.25
+    ],
+    "radius": 0.64
+  },
+  {
+    "op": "sdf_combine",
+    "target": "pup",
+    "other": "paw_a",
+    "k": 0.7
+  },
+  {
+    "op": "sdf_create",
+    "name": "paw_b",
+    "shape": "capsule",
+    "start": [
+      -1.1,
+      1.1,
+      0.64
+    ],
+    "end": [
+      -1.0,
+      1.0,
+      2.25
+    ],
+    "radius": 0.64
+  },
+  {
+    "op": "sdf_combine",
+    "target": "pup",
+    "other": "paw_b",
+    "k": 0.7
+  },
+  {
+    "op": "sdf_create",
+    "name": "paw_c",
+    "shape": "capsule",
+    "start": [
+      1.45,
+      -1.05,
+      0.62
+    ],
+    "end": [
+      0.9,
+      -0.95,
+      2.25
+    ],
+    "radius": 0.62
+  },
+  {
+    "op": "sdf_combine",
+    "target": "pup",
+    "other": "paw_c",
+    "k": 0.66
+  },
+  {
+    "op": "sdf_create",
+    "name": "paw_d",
+    "shape": "capsule",
+    "start": [
+      1.45,
+      1.05,
+      0.62
+    ],
+    "end": [
+      0.9,
+      0.95,
+      2.25
+    ],
+    "radius": 0.62
+  },
+  {
+    "op": "sdf_combine",
+    "target": "pup",
+    "other": "paw_d",
+    "k": 0.66
+  },
+  {
+    "op": "sdf_create",
+    "name": "ear_a",
+    "shape": "capsule",
+    "start": [
+      1.9,
+      -0.89,
+      5.38
+    ],
+    "end": [
+      1.55,
+      -1.28,
+      6.88
+    ],
+    "radius": 0.48
+  },
+  {
+    "op": "sdf_combine",
+    "target": "pup",
+    "other": "ear_a",
+    "k": 0.55
+  },
+  {
+    "op": "sdf_create",
+    "name": "ear_b",
+    "shape": "capsule",
+    "start": [
+      1.9,
+      0.89,
+      5.38
+    ],
+    "end": [
+      1.55,
+      1.28,
+      6.88
+    ],
+    "radius": 0.48
+  },
+  {
+    "op": "sdf_combine",
+    "target": "pup",
+    "other": "ear_b",
+    "k": 0.55
+  },
+  {
+    "op": "sdf_create",
+    "name": "tail",
+    "shape": "capsule",
+    "start": [
+      -1.84,
+      0,
+      3.04
+    ],
+    "end": [
+      -3.95,
+      0,
+      4.36
+    ],
+    "radius": 0.55
+  },
+  {
+    "op": "sdf_combine",
+    "target": "pup",
+    "other": "tail",
+    "k": 0.64
+  },
+  {
+    "op": "sdf_create",
+    "name": "eye_a",
+    "radius": 0.43,
+    "center": [
+      3.12,
+      -1.29,
+      4.85
+    ]
+  },
+  {
+    "op": "sdf_combine",
+    "target": "pup",
+    "other": "eye_a",
+    "mode": "subtract",
+    "k": 0.18
+  },
+  {
+    "op": "sdf_create",
+    "name": "eye_b",
+    "radius": 0.43,
+    "center": [
+      3.12,
+      1.29,
+      4.85
+    ]
+  },
+  {
+    "op": "sdf_combine",
+    "target": "pup",
+    "other": "eye_b",
+    "mode": "subtract",
+    "k": 0.18
+  },
+  {
+    "op": "sdf_domain",
+    "target": "pup",
+    "mode": "noise_displace",
+    "amount": 0.035,
+    "frequency": 1.1,
+    "seed": 17
+  },
+  {
+    "op": "sdf_to_mesh",
+    "field": "pup",
+    "name": "pup_mesh",
+    "resolution": [
+      72,
+      48,
+      56
+    ],
+    "chunk_size": 16
+  }
+]
